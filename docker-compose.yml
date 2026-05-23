@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   mongodb:
     image: mongo:7.0
@@ -24,14 +22,13 @@ services:
     env_file:
       - .env
     environment:
-      # Override MONGODB_URI to point to container name, not localhost
       - MONGODB_URI=mongodb://mongodb:27017
     depends_on:
       mongodb:
         condition: service_healthy
     volumes:
+      - .:/app          # live code mapping — no rebuild needed for code changes
       - ./temp:/app/temp
-    # Increase shared memory — needed for sentence-transformers
     shm_size: '512mb'
 
 volumes:
